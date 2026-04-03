@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <title>MaintainX – REST API v1</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+  <body>
+    <div id="redoc-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/redoc@2.0.0/bundles/redoc.standalone.js"> </script>
+    <script>
+      Redoc.init('https://api.getmaintainx.com/v1/openapi.json?v=26.4.71-310072', {"hideDownloadButton":true,"requiredPropsFirst":true,"sortEnumValuesAlphabetically":true,"sortOperationsAlphabetically":false,"sortPropsAlphabetically":true,"theme":{"colors":{"primary":{"main":"#1887FC"},"success":{"main":"#00B96E"},"text":{"primary":"#080808"}},"rightPanel":{"backgroundColor":"#00254C"},"sidebar":{"backgroundColor":"#EFEFF3","textColor":"#080808"},"codeBlock":{"backgroundColor":"#001833"}}}, document.getElementById('redoc-container'))
+    </script>
+  </body>
+</html>

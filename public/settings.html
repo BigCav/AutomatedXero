@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaintainX Mock Settings</title>
+  <style>
+    :root {
+      --bg-1: #f3f6f8;
+      --bg-2: #d9e8ee;
+      --ink: #102027;
+      --card: #ffffff;
+      --line: #d0dde5;
+      --primary: #0f7b99;
+      --primary-dark: #0a5d74;
+      --ok: #1a8f5f;
+      --warn: #c77300;
+      --danger: #b43339;
+      --muted: #4a6470;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Bahnschrift, "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(15, 123, 153, 0.24), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(26, 143, 95, 0.2), transparent 32%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .shell {
+      width: min(980px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(16, 32, 39, 0.18);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 24px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #0d4f63, #0f7b99);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .link-btn {
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .body {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fbfdff;
+    }
+
+    .row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #b9ced8;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #ffffff;
+      border: 1px solid #cadde6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e4eef3;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #edf5f8;
+      color: #1a5062;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .delete-btn {
+      border: 1px solid #e3b7b9;
+      background: #fff5f6;
+      color: #9d3136;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+
+    .empty {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .message {
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .message.ok {
+      color: var(--ok);
+    }
+
+    .message.warn {
+      color: var(--warn);
+    }
+
+    .message.err {
+      color: var(--danger);
+    }
+
+    @media (max-width: 900px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>MaintainX Mock Settings</h1>
+      <a class="link-btn" href="/">Back To Job Board</a>
+    </header>
+
+    <section class="body">
+      <article class="panel">
+        <p class="hint">Create parts here. They will be available on the job screen and included in Xero invoices when used.</p>
+        <div class="row">
+          <div class="field">
+            <label for="partName">Part Name</label>
+            <input id="partName" type="text" placeholder="Brake Pads - Front">
+          </div>
+          <div class="field">
+            <label for="partPrice">Unit Amount (NZD)</label>
+            <input id="partPrice" type="number" min="0" step="0.01" placeholder="120">
+          </div>
+          <div class="field">
+            <label for="partAccountCode">Account Code (Optional)</label>
+            <input id="partAccountCode" type="text" placeholder="200">
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button id="addPartBtn" class="add-btn" type="button">Add Part</button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Unit Amount</th>
+                <th>Account Code</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="partsTableBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyText" class="empty">No parts added yet.</p>
+        <p id="message" class="message"></p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const partNameInput = document.getElementById("partName");
+    const partPriceInput = document.getElementById("partPrice");
+    const partAccountCodeInput = document.getElementById("partAccountCode");
+    const addPartBtn = document.getElementById("addPartBtn");
+    const partsTableBody = document.getElementById("partsTableBody");
+    const emptyText = document.getElementById("emptyText");
+    const message = document.getElementById("message");
+
+    const currencyFormatter = new Intl.NumberFormat("en-NZ", {
+      style: "currency",
+      currency: "NZD"
+    });
+    let parts = [];
+
+    function setMessage(text, type) {
+      message.textContent = text || "";
+      message.className = "message";
+      if (type) {
+        message.classList.add(type);
+      }
+    }
+
+    function renderPartsTable() {
+      if (parts.length === 0) {
+        partsTableBody.innerHTML = "";
+        emptyText.style.display = "block";
+        return;
+      }
+
+      emptyText.style.display = "none";
+      partsTableBody.innerHTML = parts
+        .map((part) => (
+          `<tr>
+            <td>${part.name}</td>
+            <td>${currencyFormatter.format(part.unitAmount)}</td>
+            <td>${part.accountCode || "-"}</td>
+            <td><button class="delete-btn" type="button" data-id="${part.id}">Delete</button></td>
+          </tr>`
+        ))
+        .join("");
+    }
+
+    async function loadParts() {
+      try {
+        const response = await fetch("/api/parts");
+        const data = await response.json();
+        if (!response.ok || !data.ok || !Array.isArray(data.parts)) {
+          throw new Error(data.error || "Failed to load parts.");
+        }
+
+        parts = data.parts;
+        renderPartsTable();
+      } catch (error) {
+        setMessage(error.message || "Error loading parts.", "err");
+      }
+    }
+
+    async function addPart() {
+      const name = partNameInput.value.trim();
+      const unitAmount = Number(partPriceInput.value);
+      const accountCode = partAccountCodeInput.value.trim();
+
+      if (!name) {
+        setMessage("Part name is required.", "warn");
+        return;
+      }
+
+      if (!Number.isFinite(unitAmount) || unitAmount < 0) {
+        setMessage("Unit amount must be 0 or greater.", "warn");
+        return;
+      }
+
+      addPartBtn.disabled = true;
+      setMessage("Saving part...", "warn");
+
+      try {
+        const response = await fetch("/api/parts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            unitAmount,
+            accountCode: accountCode || undefined
+          })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok || !Array.isArray(data.parts)) {
+          throw new Error(data.error || "Failed to add part.");
+        }
+
+        parts = data.parts;
+        renderPartsTable();
+        setMessage(`Part added: ${name}`, "ok");
+
+        partNameInput.value = "";
+        partPriceInput.value = "";
+        partAccountCodeInput.value = "";
+        partNameInput.focus();
+      } catch (error) {
+        setMessage(error.message || "Error adding part.", "err");
+      } finally {
+        addPartBtn.disabled = false;
+      }
+    }
+
+    async function deletePart(id) {
+      try {
+        const response = await fetch(`/api/parts/${encodeURIComponent(id)}`, {
+          method: "DELETE"
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok || !Array.isArray(data.parts)) {
+          throw new Error(data.error || "Failed to delete part.");
+        }
+
+        parts = data.parts;
+        renderPartsTable();
+        setMessage("Part deleted.", "ok");
+      } catch (error) {
+        setMessage(error.message || "Error deleting part.", "err");
+      }
+    }
+
+    addPartBtn.addEventListener("click", addPart);
+    partsTableBody.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+
+      if (target.matches("button[data-id]")) {
+        deletePart(target.dataset.id);
+      }
+    });
+
+    loadParts();
+  </script>
+</body>
+</html>

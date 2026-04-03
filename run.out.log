@@ -1,0 +1,3 @@
+Server listening on http://localhost:9876
+Xero auth mode: custom
+Initialize Xero by opening: http://localhost:9876/auth/xero

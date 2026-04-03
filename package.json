@@ -1,0 +1,19 @@
+{
+  "name": "automatedxero",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MaintainX to Xero draft invoice bridge",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "xero-node": "^14.0.0"
+  }
+}

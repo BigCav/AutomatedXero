@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaintainX Mock Job Board</title>
+  <style>
+    :root {
+      --bg-1: #f3f6f8;
+      --bg-2: #d9e8ee;
+      --ink: #102027;
+      --card: #ffffff;
+      --line: #d0dde5;
+      --primary: #0f7b99;
+      --primary-dark: #0a5d74;
+      --warn: #c77300;
+      --ok: #1a8f5f;
+      --muted: #4a6470;
+      --danger: #b43339;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Bahnschrift, "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(15, 123, 153, 0.24), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(26, 143, 95, 0.2), transparent 32%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .shell {
+      width: min(980px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(16, 32, 39, 0.18);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 24px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #0d4f63, #0f7b99);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .link-btn {
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fbfdff;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #b9ced8;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .description-row {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .parts-row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 2fr 1fr auto;
+      align-items: end;
+    }
+
+    .status-row {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 6px;
+    }
+
+    .status-btn {
+      border: 1px solid #adc6d1;
+      background: #eef6fa;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 11px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .status-btn.active {
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(12, 63, 78, 0.22);
+    }
+
+    .status-btn.pending.active {
+      background: #7a8791;
+    }
+
+    .status-btn.progress.active {
+      background: linear-gradient(90deg, var(--warn), #d89020);
+    }
+
+    .status-btn.complete.active {
+      background: linear-gradient(90deg, var(--ok), #2ea875);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .action {
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action.progress {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .action.progress:hover {
+      background: var(--primary-dark);
+    }
+
+    .action.complete {
+      background: #e8f7ef;
+      color: #126847;
+      border: 1px solid #b6e0cc;
+    }
+
+    .action.parts {
+      background: #edf6fa;
+      color: #0a5165;
+      border: 1px solid #b7d5e1;
+      padding: 11px 14px;
+    }
+
+    .action:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .preview-list,
+    .parts-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .preview-list li,
+    .parts-list li {
+      border: 1px dashed #c3d6df;
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #ffffff;
+    }
+
+    .parts-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .part-line {
+      font-weight: 700;
+      color: #1a5062;
+    }
+
+    .part-remove {
+      border: 1px solid #e3b7b9;
+      background: #fff5f6;
+      color: #9d3136;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .part-empty {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-key {
+      font-weight: 700;
+      color: #1a5062;
+      margin-right: 6px;
+    }
+
+    .preview-multiline {
+      white-space: pre-line;
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .message {
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .message.ok {
+      color: var(--ok);
+    }
+
+    .message.warn {
+      color: var(--warn);
+    }
+
+    .message.err {
+      color: var(--danger);
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .row,
+      .status-row,
+      .parts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>MaintainX Mock Job Interface</h1>
+      <div class="topbar-right">
+        <span class="chip">Xero Draft Push</span>
+        <a class="link-btn" href="/settings.html">Parts Settings</a>
+      </div>
+    </header>
+
+    <section class="body">
+      <article class="panel">
+        <div class="field">
+          <label for="title">Job Title</label>
+          <input
+            id="title"
+            type="text"
+            value="Smartrak - John Smith (ABC123) Brake pad replacement - PO"
+            placeholder="Contact - company (carregistration) jobdescription - PO/PO Number"
+          >
+        </div>
+
+        <div class="row description-row">
+          <div class="field">
+            <label for="description">Description (shows first on Xero invoice)</label>
+            <textarea id="description" placeholder="Enter job description shown above item lines in Xero"></textarea>
+          </div>
+          <div class="field">
+            <label for="dueDate">Due Date</label>
+            <input id="dueDate" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Parts Used</label>
+          <div class="parts-row">
+            <div class="field">
+              <label for="partSelect">Part</label>
+              <select id="partSelect"></select>
+            </div>
+            <div class="field">
+              <label for="partQty">Qty</label>
+              <input id="partQty" type="number" min="1" step="1" value="1">
+            </div>
+            <button id="addPartBtn" class="action parts" type="button">Add Part</button>
+          </div>
+          <ul id="partsList" class="parts-list"></ul>
+          <p id="partsEmpty" class="part-empty">No parts added to this job yet. Select a part and click <strong>Add Part</strong>.</p>
+        </div>
+
+        <div class="field">
+          <label>Job Status</label>
+          <div class="status-row">
+            <button type="button" class="status-btn pending active" data-status="pending">Pending</button>
+            <button type="button" class="status-btn progress" data-status="in_progress">In Progress</button>
+            <button type="button" class="status-btn complete" data-status="completed">Completed</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="pushBtn" class="action progress" type="button">Set In Progress + Push Draft To Xero</button>
+          <button id="completeBtn" class="action complete" type="button">Mark Completed (Local)</button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <p class="hint">Title format rule: <strong>Contact - company (carregistration) jobdescription - PO/PO Number</strong></p>
+        <ul class="preview-list">
+          <li><span class="preview-key">Xero Contact:</span><span id="previewContact">-</span></li>
+          <li><span class="preview-key">Xero Reference:</span><span id="previewReference">-</span></li>
+          <li><span class="preview-key">Invoice Description:</span><span id="previewWork" class="preview-multiline">-</span></li>
+          <li><span class="preview-key">Parts Total:</span><span id="previewPartsTotal">$0.00</span></li>
+        </ul>
+        <p id="message" class="message"></p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const titleInput = document.getElementById("title");
+    const descriptionInput = document.getElementById("description");
+    const dueDateInput = document.getElementById("dueDate");
+    const partSelect = document.getElementById("partSelect");
+    const partQtyInput = document.getElementById("partQty");
+    const addPartBtn = document.getElementById("addPartBtn");
+    const partsList = document.getElementById("partsList");
+    const partsEmpty = document.getElementById("partsEmpty");
+    const previewContact = document.getElementById("previewContact");
+    const previewReference = document.getElementById("previewReference");
+    const previewWork = document.getElementById("previewWork");
+    const previewPartsTotal = document.getElementById("previewPartsTotal");
+    const message = document.getElementById("message");
+    const pushBtn = document.getElementById("pushBtn");
+    const completeBtn = document.getElementById("completeBtn");
+    const statusButtons = Array.from(document.querySelectorAll(".status-btn"));
+
+    const titlePattern = /^\s*([^-]+?)\s*-\s*([^(]+?)\s*\(([^)]+)\)\s*(.*?)\s*-\s*(.+?)\s*$/i;
+    const currencyFormatter = new Intl.NumberFormat("en-NZ", {
+      style: "currency",
+      currency: "NZD"
+    });
+    let partsCatalog = [];
+    let selectedParts = [];
+
+    function parseTitle(title) {
+      const match = titlePattern.exec(title || "");
+      if (!match) {
+        return null;
+      }
+
+      const contact = match[1].trim();
+      const clientName = match[2].trim();
+      const registration = match[3].trim();
+      const jobDescription = (match[4] || "").trim();
+      const poToken = (match[5] || "").trim();
+
+      if (!contact || !clientName || !registration || !jobDescription || !poToken) {
+        return null;
+      }
+
+      return {
+        contact,
+        clientName,
+        registration,
+        jobDescription,
+        poToken,
+        reference: `${poToken} ${clientName} ${registration}`.trim()
+      };
+    }
+
+    function getNextUpcomingTwentiethDateValue() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const targetMonth = now.getDate() >= 20 ? month + 1 : month;
+      const target = new Date(year, targetMonth, 20);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, "0");
+      const dd = String(target.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function setMessage(text, type) {
+      message.textContent = text || "";
+      message.className = "message";
+      if (type) {
+        message.classList.add(type);
+      }
+    }
+
+    function setStatus(status) {
+      for (const button of statusButtons) {
+        const isActive = button.dataset.status === status;
+        button.classList.toggle("active", isActive);
+      }
+    }
+
+    function renderPartOptions() {
+      if (partsCatalog.length === 0) {
+        partSelect.innerHTML = '<option value="">No parts found. Add parts in settings.</option>';
+        partSelect.disabled = true;
+        addPartBtn.disabled = true;
+        return;
+      }
+
+      partSelect.disabled = false;
+      addPartBtn.disabled = false;
+      partSelect.innerHTML = partsCatalog
+        .map((part) => (
+          `<option value="${part.id}">${part.name} (${currencyFormatter.format(part.unitAmount)})</option>`
+        ))
+        .join("");
+    }
+
+    function renderSelectedParts() {
+      if (selectedParts.length === 0) {
+        partsList.innerHTML = "";
+        partsEmpty.style.display = "block";
+      } else {
+        partsEmpty.style.display = "none";
+        partsList.innerHTML = selectedParts
+          .map((item) => (
+            `<li>
+              <span class="part-line">${item.name} x${item.quantity} (${currencyFormatter.format(item.unitAmount)})</span>
+              <button class="part-remove" type="button" data-selected-id="${item.selectedId}">Remove</button>
+            </li>`
+          ))
+          .join("");
+      }
+
+      previewPartsTotal.textContent = currencyFormatter.format(
+        selectedParts.reduce((sum, item) => sum + (item.unitAmount * item.quantity), 0)
+      );
+    }
+
+    function refreshPreview() {
+      const parsed = parseTitle(titleInput.value);
+      if (!parsed) {
+        previewContact.textContent = "-";
+        previewReference.textContent = "-";
+        previewWork.textContent = "-";
+        setMessage('Use format: "Contact - company (carregistration) jobdescription - PO/PO Number"', "warn");
+        return null;
+      }
+
+      const notes = descriptionInput.value.trim();
+      const composedDescription = notes
+        ? `${parsed.reference}\n\n${parsed.jobDescription}\n\n${notes}`
+        : `${parsed.reference}\n\n${parsed.jobDescription}`;
+
+      previewContact.textContent = parsed.contact;
+      previewReference.textContent = parsed.reference;
+      previewWork.textContent = composedDescription;
+      setMessage("", "");
+      return parsed;
+    }
+
+    async function loadPartsCatalog() {
+      try {
+        const response = await fetch("/api/parts");
+        const data = await response.json();
+        if (!response.ok || !data.ok || !Array.isArray(data.parts)) {
+          throw new Error(data.error || "Failed to load parts catalog.");
+        }
+
+        partsCatalog = data.parts;
+        renderPartOptions();
+      } catch (error) {
+        partsCatalog = [];
+        renderPartOptions();
+        setMessage(error.message || "Could not load parts catalog.", "err");
+      }
+    }
+
+    function addSelectedPart() {
+      const partId = partSelect.value;
+      const quantity = Number(partQtyInput.value || 1);
+      const selectedPart = partsCatalog.find((part) => part.id === partId);
+
+      if (!selectedPart) {
+        setMessage("Select a valid part first.", "warn");
+        return;
+      }
+
+      if (!Number.isFinite(quantity) || quantity <= 0) {
+        setMessage("Part quantity must be greater than 0.", "warn");
+        return;
+      }
+
+      selectedParts.push({
+        selectedId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        id: selectedPart.id,
+        name: selectedPart.name,
+        unitAmount: Number(selectedPart.unitAmount),
+        accountCode: selectedPart.accountCode || undefined,
+        quantity
+      });
+
+      partQtyInput.value = "1";
+      renderSelectedParts();
+      setMessage(`Part added: ${selectedPart.name}`, "ok");
+    }
+
+    function removeSelectedPart(selectedId) {
+      selectedParts = selectedParts.filter((item) => item.selectedId !== selectedId);
+      renderSelectedParts();
+      setMessage("Part removed.", "warn");
+    }
+
+    async function pushInProgressToXero() {
+      const parsed = refreshPreview();
+      if (!parsed) {
+        return;
+      }
+
+      let partsForInvoice = [...selectedParts];
+      if (partsForInvoice.length === 0) {
+        const selectedPart = partsCatalog.find((part) => part.id === partSelect.value);
+        const fallbackQty = Number(partQtyInput.value || 1);
+        if (selectedPart && Number.isFinite(fallbackQty) && fallbackQty > 0) {
+          partsForInvoice = [
+            {
+              id: selectedPart.id,
+              name: selectedPart.name,
+              unitAmount: Number(selectedPart.unitAmount),
+              accountCode: selectedPart.accountCode || undefined,
+              quantity: fallbackQty
+            }
+          ];
+          setMessage("Used currently selected part for this invoice.", "warn");
+        }
+      }
+
+      setStatus("in_progress");
+      pushBtn.disabled = true;
+      if (partsForInvoice.length === 0) {
+        setMessage("Pushing draft invoice to Xero...", "warn");
+      }
+
+      try {
+        const response = await fetch("/mock/maintainx/in-progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: titleInput.value,
+            description: descriptionInput.value.trim() || undefined,
+            dueDate: dueDateInput.value || undefined,
+            partsUsed: partsForInvoice.map((item) => ({
+              id: item.id,
+              name: item.name,
+              unitAmount: item.unitAmount,
+              quantity: item.quantity,
+              accountCode: item.accountCode
+            }))
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          const detailMessage =
+            data.details && data.details.responseBody && data.details.responseBody.Detail
+              ? ` (${data.details.responseBody.Detail})`
+              : "";
+          throw new Error((data.error || "Failed to create Xero draft invoice.") + detailMessage);
+        }
+
+        const invoiceNumber = data.invoice && data.invoice.invoiceNumber ? data.invoice.invoiceNumber : "Draft created";
+        setMessage(`In Progress synced. Xero invoice: ${invoiceNumber}`, "ok");
+      } catch (error) {
+        setStatus("pending");
+        setMessage(error.message || "Error pushing invoice to Xero.", "err");
+      } finally {
+        pushBtn.disabled = false;
+      }
+    }
+
+    function markCompleteLocal() {
+      setStatus("completed");
+      setMessage("Marked Completed in mock UI only (no extra Xero action).", "ok");
+    }
+
+    titleInput.addEventListener("input", refreshPreview);
+    descriptionInput.addEventListener("input", refreshPreview);
+    addPartBtn.addEventListener("click", addSelectedPart);
+    partsList.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+
+      if (target.matches("button[data-selected-id]")) {
+        removeSelectedPart(target.dataset.selectedId);
+      }
+    });
+    statusButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.status === "in_progress") {
+          pushInProgressToXero();
+          return;
+        }
+
+        if (button.dataset.status === "completed") {
+          markCompleteLocal();
+          return;
+        }
+
+        setStatus("pending");
+        setMessage("Pending selected.", "warn");
+      });
+    });
+    pushBtn.addEventListener("click", pushInProgressToXero);
+    completeBtn.addEventListener("click", markCompleteLocal);
+
+    dueDateInput.value = getNextUpcomingTwentiethDateValue();
+    renderSelectedParts();
+    refreshPreview();
+    loadPartsCatalog();
+  </script>
+</body>
+</html>
